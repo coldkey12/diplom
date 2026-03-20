@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoChat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page-index">
+    <div class="hero">
+        <div class="card">
+            <h1>VideoChat</h1>
+            <p class="subtitle">Создайте комнату и пригласите друзей по ссылке</p>
+
+            <form action="/create" method="POST" class="create-form">
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Ваше имя"
+                    maxlength="30"
+                    autocomplete="off"
+                    autofocus
+                    required
+                >
+                <button type="submit" class="btn-primary">Создать комнату</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

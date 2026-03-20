@@ -1,0 +1,242 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg:          #0f0f1a;
+    --surface:     #1a1a2e;
+    --card:        #222240;
+    --border:      #333358;
+    --accent:      #635bff;
+    --accent-hover:#524ae0;
+    --danger:      #ef4444;
+    --danger-hover:#dc2626;
+    --text:        #f0f0f5;
+    --text-dim:    #9898b0;
+    --radius:      12px;
+    --radius-sm:   8px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ── Landing page ── */
+.page-index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero { width: 100%; max-width: 420px; padding: 24px; }
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    text-align: center;
+}
+
+.card h1, .card h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+}
+
+.card input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color .2s;
+    margin-bottom: 16px;
+}
+
+.card input[type="text"]:focus {
+    border-color: var(--accent);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.btn-primary:hover { background: var(--accent-hover); }
+
+/* ── Join overlay (room page) ── */
+#join-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    z-index: 100;
+    padding: 24px;
+}
+
+#join-overlay .card { max-width: 380px; width: 100%; }
+
+/* ── Call container ── */
+#call-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header */
+#call-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.room-badge {
+    font-family: monospace;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    background: var(--card);
+    border-radius: 6px;
+    color: var(--text-dim);
+}
+
+.participant-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.participant-badge svg { opacity: .7; }
+
+/* ── Video grid ── */
+#video-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.video-container {
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    min-height: 0;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#local-container video {
+    transform: scaleX(-1);
+}
+
+.video-label {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    padding: 4px 10px;
+    background: rgba(0,0,0,.55);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    pointer-events: none;
+}
+
+/* Grid columns based on participant count (managed by JS) */
+
+/* ── Controls bar ── */
+#controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+
+.control-btn:hover { background: var(--border); }
+
+.control-btn .btn-text { display: none; }
+
+.control-btn.off {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.control-btn.off:hover {
+    background: var(--danger-hover);
+}
+
+.control-btn.off .icon-on  { display: none !important; }
+.control-btn.off .icon-off { display: inline !important; }
+.control-btn:not(.off) .icon-on  { display: inline; }
+.control-btn:not(.off) .icon-off { display: none !important; }
+
+.control-btn.danger {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.control-btn.danger:hover { background: var(--danger-hover); }
+
+/* Copy button text visible */
+#btn-copy .btn-text { display: inline; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .control-btn { padding: 12px 14px; }
+    #btn-copy .btn-text { display: none; }
+    #call-header { padding: 10px 14px; }
+    #video-grid { gap: 4px; padding: 4px; }
+}
