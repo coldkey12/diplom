@@ -39,11 +39,39 @@
             </span>
         </header>
 
-        <div id="video-grid">
-            <div class="video-container" id="local-container">
-                <video id="local-video" autoplay playsinline muted></video>
-                <div class="video-label" id="local-label">Вы</div>
+        <div id="main-area">
+            <div id="video-grid">
+                <div class="video-container" id="local-container">
+                    <video id="local-video" autoplay playsinline muted></video>
+                    <div class="video-label" id="local-label">Вы</div>
+                </div>
             </div>
+
+            <aside id="chat-panel">
+                <div id="chat-header">
+                    <span>Чат</span>
+                    <button id="chat-close" onclick="toggleChat()" title="Закрыть чат">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="chat-messages"></div>
+                <form id="chat-form" onsubmit="sendMessage(event)">
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="Сообщение..."
+                        maxlength="500"
+                        autocomplete="off"
+                    >
+                    <button type="submit" id="chat-send" title="Отправить">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </form>
+            </aside>
         </div>
 
         <div id="controls">
@@ -70,6 +98,14 @@
                     <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/>
                 </svg>
                 <span class="btn-text">Ссылка</span>
+            </button>
+
+            <button id="btn-chat" class="control-btn" onclick="toggleChat()" title="Чат">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                </svg>
+                <span class="btn-text">Чат</span>
+                <span id="chat-badge" class="chat-badge" style="display:none">0</span>
             </button>
 
             <button id="btn-leave" class="control-btn danger" onclick="leaveRoom()" title="Выйти">

@@ -3,7 +3,8 @@
     "allow": [
       "Bash(pip install:*)",
       "Bash(timeout 5 python app.py)",
-      "Bash(python:*)"
+      "Bash(python:*)",
+      "Bash(chmod:*)"
     ]
   }
 }

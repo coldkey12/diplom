@@ -51,6 +51,18 @@ def on_join(data):
          to=room_id, include_self=False)
 
 
+@socketio.on('chat-message')
+def on_chat_message(data):
+    room_id = data['room']
+    sid = request.sid
+    username = rooms.get(room_id, {}).get(sid, 'Аноним')
+    emit('chat-message', {
+        'username': username,
+        'text': data['text'],
+        'sid': sid
+    }, to=room_id)
+
+
 @socketio.on('offer')
 def on_offer(data):
     emit('offer', {

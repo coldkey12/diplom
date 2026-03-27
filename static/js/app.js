@@ -4,6 +4,8 @@ const peers  = {};          // { sid: { pc, username, candidateBuffer } }
 let localStream = null;
 let videoEnabled = true;
 let audioEnabled = true;
+let chatOpen    = false;
+let unreadCount = 0;
 
 const ICE_CONFIG = {
     iceServers: [
@@ -173,7 +175,9 @@ socket.on('existing-users', async (users) => {
 });
 
 // Someone new joined (they will send us an offer)
-socket.on('user-joined', () => {});
+socket.on('user-joined', (data) => {
+    appendSystemMessage(data.username + ' присоединился');
+});
 
 // Received an offer — answer it
 socket.on('offer', async (data) => {
@@ -206,7 +210,21 @@ socket.on('ice-candidate', async (data) => {
 });
 
 // Someone left
-socket.on('user-left', (data) => removePeer(data.sid));
+socket.on('user-left', (data) => {
+    const name = peers[data.sid]?.username || 'Участник';
+    appendSystemMessage(name + ' вышел');
+    removePeer(data.sid);
+});
+
+// Chat message from server
+socket.on('chat-message', (data) => {
+    const isSelf = data.sid === socket.id;
+    appendChatMessage(data.username, data.text, isSelf);
+    if (!chatOpen && !isSelf) {
+        unreadCount++;
+        updateChatBadge();
+    }
+});
 
 /* ── UI Controls ── */
 
@@ -233,6 +251,76 @@ function copyLink() {
         span.textContent = 'Скопировано!';
         setTimeout(() => { span.textContent = 'Ссылка'; }, 2000);
     });
+}
+
+/* ── Chat ── */
+
+function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chat-panel').classList.toggle('open', chatOpen);
+    if (chatOpen) {
+        unreadCount = 0;
+        updateChatBadge();
+        document.getElementById('chat-input').focus();
+        const msgs = document.getElementById('chat-messages');
+        msgs.scrollTop = msgs.scrollHeight;
+    }
+}
+
+function sendMessage(e) {
+    e.preventDefault();
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    socket.emit('chat-message', { room: ROOM_ID, text: text });
+    input.value = '';
+}
+
+function appendChatMessage(author, text, isSelf) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg' + (isSelf ? ' self' : '');
+
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    const authorSpan = document.createElement('span');
+    authorSpan.className = 'chat-author';
+    authorSpan.textContent = isSelf ? 'Вы' : author;
+
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'chat-time';
+    timeSpan.textContent = time;
+
+    const textSpan = document.createElement('span');
+    textSpan.className = 'chat-text';
+    textSpan.textContent = text;
+
+    div.appendChild(authorSpan);
+    div.appendChild(timeSpan);
+    div.appendChild(document.createElement('br'));
+    div.appendChild(textSpan);
+    msgs.appendChild(div);
+
+    msgs.scrollTop = msgs.scrollHeight;
+}
+
+function appendSystemMessage(text) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg system';
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+}
+
+function updateChatBadge() {
+    const badge = document.getElementById('chat-badge');
+    if (unreadCount > 0) {
+        badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+        badge.style.display = '';
+    } else {
+        badge.style.display = 'none';
+    }
 }
 
 function leaveRoom() {
