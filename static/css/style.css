@@ -12,8 +12,38 @@
     --danger-hover:#dc2626;
     --text:        #f0f0f5;
     --text-dim:    #9898b0;
+    --self-author: #6ee7b7;
+    --input-bg:    var(--surface);
+    --label-bg:    rgba(0,0,0,.55);
+    --label-color: var(--text);
     --radius:      12px;
     --radius-sm:   8px;
+}
+
+[data-theme="light"] {
+    --bg:          #f5f5f7;
+    --surface:     #ffffff;
+    --card:        #ffffff;
+    --border:      #e2e2ea;
+    --accent:      #635bff;
+    --accent-hover:#524ae0;
+    --danger:      #ef4444;
+    --danger-hover:#dc2626;
+    --text:        #1a1a2e;
+    --text-dim:    #6b6b85;
+    --self-author: #059669;
+    --input-bg:    #f5f5f7;
+    --label-bg:    rgba(255,255,255,.85);
+    --label-color: #1a1a2e;
+}
+
+[data-theme="light"] .card {
+    box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+}
+
+[data-theme="light"] #call-header,
+[data-theme="light"] #controls {
+    box-shadow: 0 1px 0 var(--border);
 }
 
 body {
@@ -56,7 +86,7 @@ body {
 .card input[type="text"] {
     width: 100%;
     padding: 14px 16px;
-    background: var(--surface);
+    background: var(--input-bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     color: var(--text);
@@ -179,7 +209,8 @@ body {
     bottom: 8px;
     left: 8px;
     padding: 4px 10px;
-    background: rgba(0,0,0,.55);
+    background: var(--label-bg);
+    color: var(--label-color);
     border-radius: 6px;
     font-size: 0.8rem;
     pointer-events: none;
@@ -243,7 +274,7 @@ body {
     margin-right: 6px;
 }
 
-.chat-msg.self .chat-author { color: #6ee7b7; }
+.chat-msg.self .chat-author { color: var(--self-author); }
 
 .chat-msg .chat-time {
     font-size: 0.72rem;
@@ -372,8 +403,38 @@ body {
 @media (max-width: 600px) {
     .control-btn { padding: 12px 14px; }
     #btn-copy .btn-text, #btn-chat .btn-text { display: none; }
-    #call-header { padding: 10px 14px; }
+    #call-header { padding: 10px 14px; padding-right: 60px; }
     #video-grid { gap: 4px; padding: 4px; }
     #chat-panel { width: 100%; position: absolute; top: 0; left: 0; bottom: 0; z-index: 50; }
     #main-area { position: relative; }
 }
+
+/* ── Theme toggle ── */
+#call-header { padding-right: 64px; }
+
+.theme-toggle {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 200;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+}
+
+.theme-toggle:hover {
+    background: var(--border);
+}
+
+.theme-toggle .icon-sun  { display: inline; }
+.theme-toggle .icon-moon { display: none; }
+[data-theme="light"] .theme-toggle .icon-sun  { display: none; }
+[data-theme="light"] .theme-toggle .icon-moon { display: inline; }
